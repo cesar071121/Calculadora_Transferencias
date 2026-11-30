@@ -1,0 +1,54 @@
+using System;
+
+namespace HelloWorld;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.Write("Ingresa tu saldo: ");
+        decimal saldo = decimal.Parse(Console.ReadLine());
+
+        if (saldo <= 0){
+            Console.WriteLine("El saldo no puede ser 0 o menor.");
+        }
+        else{
+            int dec = 1;
+            do{
+                Console.WriteLine("\n¿Cuánto deseas transferir?");
+                decimal transferencia = decimal.Parse(Console.ReadLine());
+                if (transferencia <= 0){
+                    Console.WriteLine("La transferencia no puede ser 0 o menor.");
+                }
+                else{
+                    decimal comision = transferencia * 0.08m;
+                    decimal transferenciaTotal = Math.Ceiling(transferencia + comision);
+
+                    if (transferenciaTotal > saldo){
+                        Console.WriteLine(" Saldo insuficiente ");
+                        Console.WriteLine($"Tu saldo: {saldo}");
+                        Console.WriteLine($"Transferencia pedida: {transferencia}");
+                        Console.WriteLine($"Comisión: {comision}");
+                        Console.WriteLine($"Total a descontar: {transferenciaTotal}");
+                        Console.WriteLine($"Necesitas {transferenciaTotal - saldo} pesos más");
+                    }
+                    else{
+                        Console.WriteLine(" Transferencia exitosa ");
+                        Console.WriteLine($"Tu saldo anterior: {saldo}");
+                        Console.WriteLine($"Transferencia pedida: {transferencia}");
+                        Console.WriteLine($"Comisión: {comision}");
+                        Console.WriteLine($"Total descontado: {transferenciaTotal}");
+
+                        
+                        saldo = saldo - transferenciaTotal;
+                        Console.WriteLine($"Te sobran: {saldo}");
+                    }
+                }
+
+                Console.Write("\n¿Deseas hacer otra operación? (1 = Sí / 2 = No): ");
+                dec = int.Parse(Console.ReadLine());
+
+            } while (dec == 1);
+        }
+    }
+}
